@@ -3,7 +3,7 @@
 import kotlin.io.path.Path
 import kotlin.io.path.readText
 
-val distanceMatrix = mapOf(
+val distanceMap = mapOf(
     'r' to mapOf('r' to 6, 'o' to 1, 'y' to 2, 'g' to 3, 'b' to 4, 'v' to 5),
     'o' to mapOf('r' to 5, 'o' to 6, 'y' to 1, 'g' to 2, 'b' to 3, 'v' to 4),
     'y' to mapOf('r' to 4, 'o' to 5, 'y' to 6, 'g' to 1, 'b' to 2, 'v' to 3),
@@ -12,7 +12,7 @@ val distanceMatrix = mapOf(
     'v' to mapOf('r' to 1, 'o' to 2, 'y' to 3, 'g' to 4, 'b' to 5, 'v' to 6),
 )
 
-fun distance(start: Char, next: Char) = distanceMatrix.get(start)?.get(next) ?: 0
+fun distance(start: Char, next: Char) = distanceMap[start]?.get(next) ?: 0
 
 fun totalDistance(program: String) = "r$program".windowed(2).sumOf {
     distance(it[0], it[1])
@@ -24,8 +24,8 @@ fun sortForMaxDistance(program: String) = buildString {
     val steps = program.toMutableList()
     var current = 'r'
     while (steps.isNotEmpty()) {
-        steps.sortByDescending { distance(current, it) }
-        current = steps.removeFirst()
+        current = steps.maxBy { distance(current, it) }
+        steps.remove(current)
         append(current)
     }
 }
