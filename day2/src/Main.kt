@@ -14,8 +14,8 @@ val distanceMatrix = mapOf(
 
 fun distance(start: Char, next: Char) = distanceMatrix.get(start)?.get(next) ?: 0
 
-fun totalDistance(program: String) = program.indices.drop(1).sumOf {
-    distance(program[it-1], program[it])
+fun totalDistance(program: String) = "r$program".windowed(2).sumOf {
+    distance(it[0], it[1])
 }
 
 fun readProgram(filename: String) = Path(filename).readText().trimEnd()
@@ -23,5 +23,5 @@ fun readProgram(filename: String) = Path(filename).readText().trimEnd()
 fun main() {
     val program = readProgram("day2/input.txt")
     println("Program length = ${program.length}")
-    println("Part 1: distance = ${totalDistance("r" + program)}")
+    println("Part 1: distance = ${totalDistance(program)}")
 }
