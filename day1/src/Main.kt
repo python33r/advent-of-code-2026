@@ -1,3 +1,5 @@
+// Day 1 solution
+
 import kotlin.io.path.Path
 import kotlin.io.path.forEachLine
 
