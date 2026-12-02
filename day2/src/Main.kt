@@ -20,16 +20,14 @@ fun totalDistance(program: String) = "r$program".windowed(2).sumOf {
 
 fun readProgram(filename: String) = Path(filename).readText().trimEnd()
 
-fun sortForMaxDistance(program: String): String {
+fun sortForMaxDistance(program: String) = buildString {
     val steps = program.toMutableList()
     var current = 'r'
-    val output = mutableListOf<Char>()
     while (steps.isNotEmpty()) {
         steps.sortByDescending { distance(current, it) }
         current = steps.removeFirst()
-        output.add(current)
+        append(current)
     }
-    return output.joinToString("")
 }
 
 fun main() {
