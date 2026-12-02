@@ -1,7 +1,7 @@
+// Day 2 solution
+
 import kotlin.io.path.Path
 import kotlin.io.path.readText
-
-// Day 2 solution
 
 val distanceMatrix = mapOf(
     'r' to mapOf('r' to 6, 'o' to 1, 'y' to 2, 'g' to 3, 'b' to 4, 'v' to 5),
@@ -14,12 +14,8 @@ val distanceMatrix = mapOf(
 
 fun distance(start: Char, next: Char) = distanceMatrix.get(start)?.get(next) ?: 0
 
-fun totalDistance(program: String): Int {
-    var total = distance('r', program[0])
-    for (i in 1..program.length-1) {
-        total += distance(program[i-1], program[i])
-    }
-    return total
+fun totalDistance(program: String) = program.indices.drop(1).sumOf {
+    distance(program[it-1], program[it])
 }
 
 fun readProgram(filename: String) = Path(filename).readText().trimEnd()
@@ -27,5 +23,5 @@ fun readProgram(filename: String) = Path(filename).readText().trimEnd()
 fun main() {
     val program = readProgram("day2/input.txt")
     println("Program length = ${program.length}")
-    println("Distance travelled = ${totalDistance(program)}")
+    println("Part 1: distance = ${totalDistance("r" + program)}")
 }
