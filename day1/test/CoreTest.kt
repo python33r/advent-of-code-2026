@@ -1,4 +1,4 @@
-// Day 1 solution
+// Day 1 unit tests
 
 import io.kotest.core.spec.style.FreeSpec
 import io.kotest.matchers.collections.shouldContain
