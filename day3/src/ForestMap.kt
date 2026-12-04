@@ -3,11 +3,11 @@
 import kotlin.io.path.Path
 import kotlin.io.path.forEachLine
 
-class ForestMap(val filename: String) {
+class ForestMap(filename: String) {
     val cells = buildList {
-        Path(filename).forEachLine { line ->
-            require(line.isNotEmpty()) { "Empty line in map file" }
-            add(line.toList())
+        Path(filename).forEachLine {
+            require(it.isNotEmpty()) { "Empty line in map file" }
+            add(it.toList())
         }
     }
 
