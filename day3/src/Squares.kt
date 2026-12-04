@@ -24,3 +24,5 @@ fun ForestMap.countSquares(): Int {
     }
     return count
 }
+
+fun ForestMap.countRotatedSquares(): Int = 0
