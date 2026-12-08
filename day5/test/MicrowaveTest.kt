@@ -137,4 +137,18 @@ class MicrowaveTest : FreeSpec({
             display shouldBe "8"
         }
     }
+
+    "Sequence example 13" {
+        with(microwave) {
+            buttonSequence("[9][*9][1->9]")
+            display shouldBe "89"
+        }
+    }
+
+    "Sequence example 18" {
+        with(microwave) {
+            buttonSequence("[9][*9][*9]")
+            display shouldBe "729"
+        }
+    }
 })
