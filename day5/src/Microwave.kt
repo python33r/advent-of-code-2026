@@ -2,13 +2,21 @@
 
 class Microwave {
     companion object {
-        val digitsRegex = Regex("""\[\d+]$""")
-        val multiplyRegex = Regex("""\[\*\d+]""")
-        val divideRegex = Regex("""\[/\d+]""")
-        val replaceRegex = Regex("""\[\d+->\d+]""")
+        val digitsRegex = Regex("""^\d+$""")
+        val multiplyRegex = Regex("""^\*\d+$""")
+        val divideRegex = Regex("""^/\d+$""")
+        val replaceRegex = Regex("""^\d+->\d+$""")
     }
 
     var display = "0"
+
+    fun buttonSequence(input: String) {
+        assert(input.startsWith("["))
+        assert(input.endsWith("]"))
+        input.substring(1, input.length - 1).split("][").forEach {
+            push(it)
+        }
+    }
 
     fun push(input: String) {
         when {
@@ -16,8 +24,8 @@ class Microwave {
             input.matches(multiplyRegex) -> multiplyBy(input)
             input.matches(divideRegex) -> divideBy(input)
             input.matches(replaceRegex) -> replace(input)
-            input == "[oct]" -> convertToOctal()
-            input == "[bksp]" -> backspace()
+            input == "oct" -> convertToOctal()
+            input == "bksp" -> backspace()
             else -> throw IllegalArgumentException("Invalid input")
         }
     }
@@ -27,28 +35,27 @@ class Microwave {
     }
 
     private fun appendDigits(input: String) {
-        val digits = input.substring(1, input.length - 1)
         when {
-            display == "0" -> display = digits
-            else -> display += digits
+            display == "0" -> display = input
+            else -> display += input
         }
     }
 
     private fun multiplyBy(input: String) {
-        val digits = input.substring(2, input.length - 1)
+        val digits = input.drop(1)
         val result = display.toInt() * digits.toInt()
         display = result.toString()
     }
 
     private fun divideBy(input: String) {
-        val digits = input.substring(2, input.length - 1)
+        val digits = input.drop(1)
         val result = display.toInt() / digits.toInt()
         display = result.toString()
     }
 
     private fun replace(input: String) {
-        val oldDigits = input.drop(1).substringBefore("->")
-        val newDigits = input.substringAfter("->").dropLast(1)
+        val oldDigits = input.substringBefore("->")
+        val newDigits = input.substringAfter("->")
         display = display.replace(oldDigits, newDigits)
     }
 

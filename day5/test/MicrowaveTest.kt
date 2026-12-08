@@ -13,18 +13,18 @@ class MicrowaveTest : FreeSpec({
 
     "Numeric input replaces 0 or is appended to display" {
         with(microwave) {
-            push("[1]")
+            push("1")
             display shouldBe "1"
-            push("[2]")
+            push("2")
             display shouldBe "12"
-            push("[34]")
+            push("34")
             display shouldBe "1234"
         }
     }
 
     "Multiplication does nothing if display doesn't hold a number" {
         with(microwave) {
-            push("[*2]")
+            push("*2")
             display shouldBe "0"
         }
     }
@@ -32,17 +32,17 @@ class MicrowaveTest : FreeSpec({
     "Multiplication works correctly if display holds a number" {
         with(microwave) {
             display = "2"
-            push("[*0]")
+            push("*0")
             display shouldBe "0"
             display = "2"
-            push("[*3]")
+            push("*3")
             display shouldBe "6"
         }
     }
 
     "Division does nothing if display doesn't hold a number" {
         with(microwave) {
-            push("[/2]")
+            push("/2")
             display shouldBe "0"
         }
     }
@@ -50,63 +50,91 @@ class MicrowaveTest : FreeSpec({
     "Division works correctly if display holds a number" {
         with(microwave) {
             display = "2"
-            push("[/2]")
+            push("/2")
             display shouldBe "1"
             display = "6"
-            push("[/3]")
+            push("/3")
             display shouldBe "2"
         }
     }
 
     "Replacement works correctly" {
         with(microwave) {
-            push("[0->8]")
+            push("0->8")
             display shouldBe "8"
             display = "101"
-            push("[1->8]")
+            push("1->8")
             display shouldBe "808"
         }
     }
 
-    "[oct] leaves displays of 0 and 7 unchanged" {
+    "oct leaves displays of 0 and 7 unchanged" {
         with(microwave) {
-            push("[oct]")
+            push("oct")
             display shouldBe "0"
             display = "7"
-            push("[oct]")
+            push("oct")
             display shouldBe "7"
         }
     }
 
-    "[oct] changes 8 to 10" {
+    "oct changes 8 to 10" {
         with(microwave) {
             display = "8"
-            push("[oct]")
+            push("oct")
             display shouldBe "10"
         }
     }
 
-    "[oct] changes 123 to 173" {
+    "oct changes 123 to 173" {
         with(microwave) {
             display = "123"
-            push("[oct]")
+            push("oct")
             display shouldBe "173"
         }
     }
 
-    "[bksp] changes single-digit display to 0" {
+    "bksp changes single-digit display to 0" {
         with(microwave) {
             display = "1"
-            push("[bksp]")
+            push("bksp")
             display shouldBe "0"
         }
     }
 
-    "[bksp] removes last digit of multi-digit display" {
+    "bksp removes last digit of multi-digit display" {
         with(microwave) {
             display = "123"
-            push("[bksp]")
+            push("bksp")
             display shouldBe "12"
+        }
+    }
+
+    "Sequence example 1" {
+        with(microwave) {
+            buttonSequence("[9][oct][bksp]")
+            display shouldBe "1"
+        }
+    }
+
+    "Sequence example 2" {
+        with(microwave) {
+            buttonSequence("[9][/2][/2]")
+            display shouldBe "2"
+        }
+    }
+
+    "Sequence example 4" {
+        with(microwave) {
+            buttonSequence("[9][oct][/2]")
+            display shouldBe "5"
+        }
+    }
+
+    "Sequence example 5" {
+        with(microwave) {
+            buttonSequence("[9][*9][bksp]")
+            display shouldBe "8"
         }
     }
 })
