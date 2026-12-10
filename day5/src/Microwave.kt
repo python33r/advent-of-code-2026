@@ -10,13 +10,13 @@ class Microwave {
 
     var display = "0"
 
-    fun buttonSequence(input: String) {
-        assert(input.startsWith("["))
-        assert(input.endsWith("]"))
-        input.substring(1, input.length - 1).split("][").forEach {
-            push(it)
-        }
+    val value get() = display.toInt()
+
+    fun clear() {
+        display = "0"
     }
+
+    fun buttonSequence(buttons: List<String>) = buttons.forEach { push(it) }
 
     fun push(input: String) {
         when {
@@ -28,10 +28,6 @@ class Microwave {
             input == "bksp" -> backspace()
             else -> throw IllegalArgumentException("Invalid input")
         }
-    }
-
-    fun clear() {
-        display = "0"
     }
 
     private fun appendDigits(input: String) {
