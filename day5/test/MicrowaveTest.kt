@@ -112,42 +112,42 @@ class MicrowaveTest : FreeSpec({
 
     "Sequence example 1" {
         with(microwave) {
-            buttonSequence(listOf("9", "oct", "bksp"))
+            push(listOf("9", "oct", "bksp"))
             display shouldBe "1"
         }
     }
 
     "Sequence example 2" {
         with(microwave) {
-            buttonSequence(listOf("9", "/2", "/2"))
+            push(listOf("9", "/2", "/2"))
             display shouldBe "2"
         }
     }
 
     "Sequence example 4" {
         with(microwave) {
-            buttonSequence(listOf("9", "oct", "/2"))
+            push(listOf("9", "oct", "/2"))
             display shouldBe "5"
         }
     }
 
     "Sequence example 5" {
         with(microwave) {
-            buttonSequence(listOf("9", "*9", "bksp"))
+            push(listOf("9", "*9", "bksp"))
             display shouldBe "8"
         }
     }
 
     "Sequence example 13" {
         with(microwave) {
-            buttonSequence(listOf("9", "*9", "1->9"))
+            push(listOf("9", "*9", "1->9"))
             display shouldBe "89"
         }
     }
 
     "Sequence example 18" {
         with(microwave) {
-            buttonSequence(listOf("9", "*9", "*9"))
+            push(listOf("9", "*9", "*9"))
             display shouldBe "729"
         }
     }

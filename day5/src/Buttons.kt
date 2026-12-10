@@ -15,7 +15,7 @@ fun collectSequenceValues(choices: List<String>, buttons: List<String>, values: 
         return
     }
     val microwave = Microwave()
-    microwave.buttonSequence(buttons)
+    microwave.push(buttons)
     //println("$buttons: ${microwave.value}")
     values.add(microwave.value)
     choices.forEach { choice ->

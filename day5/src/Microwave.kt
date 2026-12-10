@@ -16,42 +16,42 @@ class Microwave {
         display = "0"
     }
 
-    fun buttonSequence(buttons: List<String>) = buttons.forEach { push(it) }
+    fun push(buttons: List<String>) = buttons.forEach { push(it) }
 
-    fun push(input: String) {
+    fun push(button: String) {
         when {
-            input.matches(digitsRegex) -> appendDigits(input)
-            input.matches(multiplyRegex) -> multiplyBy(input)
-            input.matches(divideRegex) -> divideBy(input)
-            input.matches(replaceRegex) -> replace(input)
-            input == "oct" -> convertToOctal()
-            input == "bksp" -> backspace()
-            else -> throw IllegalArgumentException("Invalid input")
+            button.matches(digitsRegex) -> appendDigits(button)
+            button.matches(multiplyRegex) -> multiplyBy(button)
+            button.matches(divideRegex) -> divideBy(button)
+            button.matches(replaceRegex) -> replace(button)
+            button == "oct" -> convertToOctal()
+            button == "bksp" -> backspace()
+            else -> throw IllegalArgumentException("Invalid button")
         }
     }
 
-    private fun appendDigits(input: String) {
+    private fun appendDigits(button: String) {
         when {
-            display == "0" -> display = input
-            else -> display += input
+            display == "0" -> display = button
+            else -> display += button
         }
     }
 
-    private fun multiplyBy(input: String) {
-        val digits = input.drop(1)
+    private fun multiplyBy(button: String) {
+        val digits = button.drop(1)
         val result = display.toInt() * digits.toInt()
         display = result.toString()
     }
 
-    private fun divideBy(input: String) {
-        val digits = input.drop(1)
+    private fun divideBy(button: String) {
+        val digits = button.drop(1)
         val result = display.toInt() / digits.toInt()
         display = result.toString()
     }
 
-    private fun replace(input: String) {
-        val oldDigits = input.substringBefore("->")
-        val newDigits = input.substringAfter("->")
+    private fun replace(button: String) {
+        val oldDigits = button.substringBefore("->")
+        val newDigits = button.substringAfter("->")
         display = display.replace(oldDigits, newDigits)
     }
 
